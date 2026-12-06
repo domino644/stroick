@@ -23,6 +23,14 @@ In the output, you'll find options to open the app in a
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
 - [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
+## Tuning presets
+
+Tuning data is stored locally with `expo-sqlite`. The database models instruments, presets, and
+ordered sounds (as MIDI note numbers), so a preset can contain any number of sounds. The starter catalog includes guitar tunings (Standard E, Drop D, Open G, and DADGAD), ukulele
+tunings (standard high-G and low-G), and a C-tonic sitar example. Sitar tunings vary by player and
+raga, so that preset is a starting point rather than a universal tuning. Selecting a sound makes
+it the tuner's reference pitch; the selected preset and sound are saved between app launches.
+
 You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
 ## Get a fresh project
