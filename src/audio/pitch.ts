@@ -23,7 +23,7 @@ export type Note = {
 export function frequencyToNote(frequency: number, a4 = 440): Note {
   const exactMidi = 69 + 12 * Math.log2(frequency / a4);
   const midi = Math.round(exactMidi);
-  const targetFrequency = a4 * Math.pow(2, (midi - 69) / 12);
+  const targetFrequency = midiToFrequency(midi, a4);
   return {
     name: NOTE_NAMES[((midi % 12) + 12) % 12],
     octave: Math.floor(midi / 12) - 1,
@@ -32,6 +32,10 @@ export function frequencyToNote(frequency: number, a4 = 440): Note {
     targetFrequency,
     cents: 1200 * Math.log2(frequency / targetFrequency),
   };
+}
+
+export function midiToFrequency(midi: number, a4 = 440): number {
+  return a4 * Math.pow(2, (midi - 69) / 12);
 }
 
 export type PitchOptions = {
